@@ -1,0 +1,24 @@
+# Comments start with #
+.env
+*.log
+
+# Ignore a whole folder (trailing slash marks a directory)
+node_modules/
+dist/
+
+# Ignore a file only in the root folder
+/.env
+
+# Ignore everything in a folder except one file
+logs/*
+!logs/important.log
+
+# Specific large files from the error
+gallery/Gallery.mp4
+gallery/Gallery-Sergej-Gastilovic.mp4
+Gallery-web.zip
+site/Warrior.mp4
+
+# Or ignore all .mp4 and .zip files across the repo
+# *.mp4
+# *.zip

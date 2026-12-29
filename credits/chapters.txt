@@ -1,0 +1,35 @@
+;FFMETADATA1
+title=Kinetic Studies — Sergej Gastilovic
+artist=Sergej Gastilovic
+comment=Original works by Sergej Gastilovic, created more than 15 years ago and reimagined in 3D with GPT-6.3 Astra.
+[CHAPTER]
+TIMEBASE=1/1000
+START=0
+END=10000
+title=Gallery
+[CHAPTER]
+TIMEBASE=1/1000
+START=10000
+END=20000
+title=Antidote
+[CHAPTER]
+TIMEBASE=1/1000
+START=20000
+END=30000
+title=Face
+[CHAPTER]
+TIMEBASE=1/1000
+START=30000
+END=40000
+title=Warrior
+[CHAPTER]
+TIMEBASE=1/1000
+START=40000
+END=50000
+title=Life
+[CHAPTER]
+TIMEBASE=1/1000
+START=50000
+END=60000
+title=Ufo
+

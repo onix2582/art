@@ -1,0 +1,22 @@
+[Script Info]
+Title: Kinetic Studies
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Credit,Segoe UI Semibold,35,&H0099D0F9,&H00000000,&H00000000,&H80000000,0,0,0,0,100,100,7,0,1,0,1,5,0,0,0,1
+Style: Artist,Baskerville Old Face,126,&H00E6F3FF,&H00000000,&H00000000,&H97000000,0,0,0,0,100,100,1,0,1,0,2,5,0,0,0,1
+Style: Date,Segoe UI,46,&H00E6F0FF,&H00000000,&H00000000,&H80000000,0,0,0,0,100,100,0.6,0,1,0,1,5,0,0,0,1
+Style: Ornament,Arial,28,&H008FC1E7,&H00000000,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.26,0:00:09.38,Credit,,0,0,0,,{\pos(963,763)\fad(840,760)}ORIGINAL WORKS BY
+Dialogue: 0,0:00:00.38,0:00:09.38,Ornament,,0,0,0,,{\pos(594,763)\p1\fad(950,760)}m 0 0 l 146 0 146 2 0 2 m 586 0 l 732 0 732 2 586 2
+Dialogue: 1,0:00:00.53,0:00:09.38,Artist,,0,0,0,,{\move(960,862,960,846,0,1160)\fad(1070,760)\blur0.35}Sergej Gastilovic
+Dialogue: 1,0:00:01.16,0:00:09.20,Date,,0,0,0,,{\pos(960,947)\fad(900,760)}Created more than 15 years ago   {\c&H99D0F9&\fs33}◆{\rDate}   Reimagined in 3D with GPT-6.3 Astra

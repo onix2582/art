@@ -1,0 +1,39 @@
+import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
+async function exportRoom(assets){
+ let tracks=[];
+ camera.position.set(0,3.15,25.9);camera.fov=43;camera.aspect=16/9;camera.name='Gallery_Camera';camera.updateProjectionMatrix();camera.lookAt(0,2.4,1);scene.add(camera);
+ const {mergeGeometries}=await import('three/addons/utils/BufferGeometryUtils.js');
+ let batches=new Map();
+ scene.updateMatrixWorld(true);
+ scene.traverse(o=>{
+ if(!o.isMesh||o.isReflector||o.material.map)return;
+ let node=o;
+ while(node){if(assets.some(pair=>pair[1].scene===node))return;node=node.parent}
+ if(!batches.has(o.material))batches.set(o.material,[]);
+ batches.get(o.material).push(o);
+ });
+ for(let [m,list] of batches){
+ let gs=list.map(o=>{let g=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone();g.deleteAttribute('uv');g.applyMatrix4(o.matrixWorld);o.removeFromParent();return g});
+ if(m===light||m===dim){let p=Math.max(m.color.r,m.color.g,m.color.b);m=new T.MeshStandardMaterial({color:0x000000,emissive:m.color.clone().multiplyScalar(1/p),emissiveIntensity:p})}
+ put(scene,mergeGeometries(gs),m);
+ }
+ function trim(o){for(let a of [...o.children]){trim(a);if(a.isGroup&&!a.children.length)a.removeFromParent()}}
+ trim(scene);
+ for(let [i,[pic,m]] of assets.entries()){
+  bays[i].userData={};bays[i].name='Bay_'+names[i];m.scene.name=names[i]+'_sculpture';
+  for(let track of m.animations[0].tracks){
+   let binding=T.PropertyBinding.parseTrackName(track.name),node=T.PropertyBinding.findNode(m.scene,binding.nodeName);
+   let a=track.clone();a.name=node.uuid+'.'+binding.propertyName;if(i===2)a.scale(.5);tracks.push(a)
+  }
+  pic.userData.mimeType='image/jpeg';
+ }
+ let nodes=scene.children.slice();
+ for(let node of nodes)if(node.isLight||node.isReflector)scene.remove(node);
+ let base=box(scene,mat(0x343338,.52,.33),0,-.076,12,33,.15,34);base.name='Polished_floor';base.geometry.deleteAttribute('uv');
+ scene.name='Kinetic_Studies';
+ let anim=new T.AnimationClip('Gallery',10,tracks);
+ let asset=await new GLTFExporter().parseAsync(scene,{animations:[anim],binary:true,trs:true,maxTextureSize:1440});
+ await report('Exported room with '+tracks.length+' channels and '+asset.byteLength+' bytes');
+ await fetch('/glb',{method:'POST',body:asset});await fetch('/done',{method:'POST'});
+}
+

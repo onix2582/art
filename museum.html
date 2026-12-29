@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kinetic Studies · Sculpture Gallery</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#121417;color:#f5e4c6;font:14px system-ui;overflow:hidden}canvas{display:block;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+nav,header,#load{position:absolute;left:50%;transform:translateX(-50%);padding:7px 12px;border:1px solid #e8cca446;background:#101316ed;border-radius:4px;display:flex;align-items:center;gap:12px;max-width:97vw}
+nav{bottom:14px}header{top:14px}button,select{cursor:pointer;background:transparent;color:inherit;border:0;padding:6px;white-space:nowrap;font:inherit}option{background:#15171a}button:hover,select:hover{color:white}input{accent-color:#e5c08c;width:min(34vw,367px);cursor:pointer}output{font-variant-numeric:tabular-nums}#load{top:46%;font:24px Georgia;white-space:nowrap}strong{font:18px Georgia;white-space:nowrap}span{opacity:.63;font-size:12px;white-space:nowrap}
+@media(max-width:620px){span{display:none}strong{font-size:15px}header,nav{gap:4px}input{width:24vw}}
+</style></head><body>
+<div id="load">Opening the gallery…</div>
+<header><strong>Kinetic Studies</strong><span>Drag to orbit · Scroll to zoom</span><select id="work" aria-label="Select sculpture"><option>Gallery</option><option>Antidote</option><option>Face</option><option>Warrior</option><option>Life</option><option>Ufo</option></select><button id="tour">Start tour</button></header>
+<nav><button id="play">Pause</button><input id="seek" aria-label="Tour time" type="range" min="0" max="60" step=".01" value="0"><output id="clock">0:00</output><button id="reset">Reset view</button></nav>
+<script type="application/json" id="data">/*ASSET*/</script><script>/*PLAYER*/</script></body></html>

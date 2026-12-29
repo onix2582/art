@@ -1,0 +1,83 @@
+let seed=802;function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+const ink=0x14131c,pearl=0xfff9ec,bone=0xe3dfd8,gun=0x33303c,rose=0xef1044,claret=0x821031,sky=0x86dced,blue=0x007dc4,lilac=0xeec1e3,mint=0x78ed91,lemon=0xffc829,amber=0xec8328;
+const motions=new Map();
+function animate(g,fn,pos=false){motions.set(g,{fn,pos})}
+const samples=(n,f)=>Array.from({length:n},(_,i)=>f(i/(n-1),i));
+function surface(p,m,n,k,f){
+ const pos=[],idx=[],col=[];
+ for(let j=0;j<=n;j++)for(let i=0;i<=k;i++){
+ let t=j/n,u=i/k;pos.push(...f(t,u));if(typeof m==='function')col.push(...new T.Color(m(t,u)).toArray());
+ if(i&&j){let h=j*(k+1)+i;idx.push(h-k-2,h-k-1,h,h-k-2,h,h-1)}}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();if(col.length)g.setAttribute('color',new T.Float32BufferAttribute(col,3));return geo(p,g,typeof m==='function'?pearl:m)
+}
+// Twisted hollow-ground ribbons and tapered brush marks
+function sweep(p,m,points,w,d=w,tw=0,phase=0,n=20,k=8,edge=false){
+ let curve=new T.CatmullRomCurve3(points.map(q=>V(...q))),centers=[],axes=[];
+ for(let j=0;j<=n;j++){
+ let t=j/n,v=curve.getTangent(t),a=V().crossVectors(Z,v);if(a.length()<.05)a=V().crossVectors(Y,v);
+ a.normalize().applyAxisAngle(v,phase+tw*t);let b=V().crossVectors(v,a).normalize();
+ let r=.004+.996*S(pi*t)**.73;centers.push(curve.getPoint(t));axes.push([a.multiplyScalar(typeof w==='function'?w(t):r*w),b.multiplyScalar(typeof d==='function'?d(t):r*d)])}
+ function f(t,u){let j=Math.round(n*t);return centers[j].clone().addScaledVector(axes[j][0],C(u*tau)).addScaledVector(axes[j][1],S(u*tau)).toArray()}
+ let obj=surface(p,m,n,k,f);
+ if(edge)for(let q of [0,.5])wire(p,ink,edge,samples(n+1,t=>f(t,q)),n);
+ return obj
+}
+function line(p,m,r,a,n=15){return sweep(p,m,a,r,r,0,0,n,5)}
+function circle(p,m,r,rx,ry,z=0){let a=ring(p,m,0,0,z,rx,r,false,72);a.scale.y=ry/rx;return a}
+function stroke(p,m,pts,w,tw=0,phase=0){return sweep(p,m,pts,w,w*.32,tw,phase,26,10,5)}
+function bud(p,x,y,z,r,m=pearl){
+ orb(p,ink,x,y,z,r,r,r,10);orb(p,m,x,y,z+r*.37,r*.77,r*.77,r*.76,10)
+}
+function star(p,x,y,z,r,n=10){
+ let q=group(p,x,y,z);
+ for(let i=0;i<n;i++){let a=tau*i/n;let petal=group(q);petal.rotation.z=a;
+ sweep(petal,i%2?pearl:bone,[[0,0,0],[-.12*r,.58*r,r*.12],[.19*r,r,-r*.09]],.186*r,.12*r,.58,0,9,6,3)}
+ orb(q,ink,0,0,5,r*.36);orb(q,pearl,0,0,r*.3,r*.16);
+ return q
+}
+function Antidote(){
+ const plant=group(root,0,1490,0,'Stem');animate(plant,t=>plant.rotation.set(.035*S(t),.28*S(t),.037*C(t)));
+ let stem=[[0,-1490,0],[183,-1215,-9],[-30,-813,43],[150,-361,2],[-107,2,-20],[230,438,5],[234,674,85],[448,1083,7],[764,1252,-9],[866,1010,-59],[760,810,7]];
+ sweep(plant,ink,stem,t=>12+76*(1-t),t=>15+65*(1-t),0,0,60,10);
+ for(let k=0;k<4;k++)wire(plant,k%2?bone:gun,8,stem.map(([x,y,z],i)=>[x+60*S(i*3+k*1.52),y,z+60*C(i*3+k*1.52)]),58);
+ for(let [x,y,z,r] of [[-378,292,123,137],[36,-37,189,167],[289,350,113,119],[97,-514,49,99],[771,802,0,87],[-61,-993,120,88]]){
+ let a=star(plant,x,y,z,r);animate(a,t=>a.rotation.z=(y<0?1:-1)*t)}
+ function fern(x,y,z,angle,size,k){
+ let g=group(plant,x,y,z,'Frond');g.scale.setScalar(size);if(k===2||k===4)g.scale.x*=-1;
+ animate(g,t=>g.rotation.set(.25*S(2*t+k),.39*C(t+k),angle+.085*S(2*t+k)));
+ let f=t=>[t*897,450*S(pi*t)**.89-105*t,127*S(pi*t*2)];
+ let pathA=samples(20,f);
+ sweep(g,ink,pathA,55,49,0,0,32,8);
+ for(let side of sides){
+ let edge=samples(25,t=>{let [x,y,z]=f(t);return [x+side*66*S(pi*tau*t),y+side*(153+38*S(t*pi*8))*S(pi*t),z+33]});
+ wire(g,ink,8,edge,33);
+ for(let i=1;i<=8;i++){
+ let t=(i+1)/12,[x,y,z]=f(t),[X,H,D]=f(t+.16);
+ let tip=[X,H+side*178*S(pi*t),D+7];
+ sweep(g,i%3===0?bone:pearl,[[x,y,z],[x+36,y+side*88,z],[...tip]],65,27,.64,0,12,8,5);
+ line(g,ink,29,[[x,y,z+22],[x+57,y+side*82,z+38],[X,H+side*126*S(pi*t),D+39]],10);
+ for(let j=0;j<3;j++)line(g,ink,9,[[x+j*13,y+side*14,z+31],[x+21+j*14,y+side*62,z+32],[x+97+j*11,y+side*(92-j*13),z+38]],6)
+ }
+ }
+ let end=f(1);bud(g,...end,46);for(let i=0;i<8;i++){let a=i*tau/8;line(g,ink,10,[end,[920+55*C(a),-168,44*S(a)],[925+107*C(a),-202,116*S(a)]],7)}
+ }
+ fern(158,397,-55,.32,.94,0);fern(101,285,-95,-.35,.94,2);fern(53,-350,17,-.16,1.04,4);fern(-50,-840,48,-.41,.89,1);
+ for(let s of sides)wire(plant,ink,12,[[40,10,0],[410*s,300,17],[774*s,425,40],[916*s,735,0]]);
+ for(let j=0;j<3;j++){
+ let o=group(root,0,1530,0,'Seeds');o.rotation.x=[.62,-.48,.13][j];
+ let wheel=group(o);animate(wheel,t=>wheel.rotation.z=(j===1?-1:1)*t);
+ let n=[24,19,30][j];
+ for(let k=0;k<n;k++){
+ let a=tau*k/n,R=[1150,995,1320][j],q=group(wheel,R*C(a),R*S(a),74*S(4*a));q.rotation.z=a; q.scale.setScalar(.78+rand()*.32);
+ if(j===0){
+ for(let side of sides)wire(q,ink,6,[[0,-63,0],[side*31,-8,0],[side*35,57,0],[0,38,0]],8);
+ line(q,ink,7,[[0,-66,0],[8,0,0],[0,41,0]],6)
+ }else if(j===1){
+ for(let side of sides){sweep(q,ink,[[0,0,0],[side*23,side*33,0],[side*4,side*61,0]],22,12,0,0,8,6);
+ wire(q,ink,5,[[0,0,0],[-side*32,side*29,0],[-side*25,side*46,0],[0,side*54,0]],8)}
+ }else{
+ sweep(q,ink,[[0,-75,0],[5,18,0],[0,75,0]],35,26,.4,0,9,6);for(let h=0;h<3;h++)orb(q,pearl,4+10*C(h*3),-27+h*23,21,6,7,6,6)}
+ }
+ }
+}
+
